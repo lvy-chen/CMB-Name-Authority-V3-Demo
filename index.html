@@ -474,7 +474,7 @@ section:has(.pager){scroll-margin-top:50px}
 .uriComparison td{overflow-wrap:anywhere;white-space:pre-line}
 
 
-/* 字段管理与查看映射：原型 9473:335327、6489:144939 */
+/* 字段配置与查看映射：原型 9473:335327、6489:144939 */
 #page>.fieldAdmin{min-height:calc(100vh - 136px);padding:0;overflow:hidden}
 .fieldTop,.marcTop,.bibHeading .bibFind{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .fieldTop{min-height:65px;border-bottom:1px solid #eee;padding:16px}
@@ -668,7 +668,7 @@ function mads(d){
 function showXML(d){return '<details class="xml"><summary>查看 MADS 2.1 XML</summary><pre>'+esc(mads(d))+'</pre></details>'}
 
 const $=id=>document.getElementById(id), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), clone=structuredClone
-const people={'陈静':'国家图书馆','李文':'首都图书馆','王宁':'国家图书馆'},names={bib:'书目编目',fieldAdmin:'字段管理',config:'字段管理-查看映射',manage:'规范控制数据管理',list:'规范数据变更记录',work:'规范编目',sync:'外购同步',edit:'MADS 编辑器',audit:'最终审核',queue:'人工审核',merge:'MADS 编辑器'}
+const people={'陈静':'国家图书馆','李文':'首都图书馆','王宁':'国家图书馆'},names={bib:'书目编目',fieldAdmin:'字段配置',config:'字段配置-查看映射',manage:'规范揭示控制',list:'规范数据变更记录',work:'规范数据列表',sync:'外购同步',edit:'MADS 编辑器',audit:'最终审核',queue:'人工审核',merge:'MADS 编辑器'}
 const meta=Object.fromEntries(fields.map(f=>[f[0],f])),keys=Object.keys(meta),editKeys=keys.slice(0,-4),multi=k=>/多项|重复/.test(meta[k][5]),arr=v=>Array.isArray(v)?v:v?[v]:[],flat=v=>arr(v).join('、'),val=x=>esc(flat(x))||'—',stamp=(m=0)=>{let t=new Date(Date.now()-m*60000);return new Date(+t-t.getTimezoneOffset()*60000).toISOString().slice(0,19).replace('T',' ')},label=d=>[d.name,d.dates].filter(Boolean).join('，')||'未填写标目'
 const key='CMB.authority.202612.v3',userKey=key+'.user',wait='待人工审核',pass='人工审核通过',reject='人工审核驳回',fail='校验异常'
 let state,me='陈静',page='queue',filter={},pg=1,size=10,view='',target='',aid='',draft=null,srcPage,errors={},timer,query='',kind='标目',searched=false,syncing=0,batch=[],lastFocus,compact=false
@@ -736,7 +736,7 @@ function navigation(){
  document.querySelector('header nav').innerHTML=topModule('work','资源组织模块','data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAkCAYAAADhAJiYAAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAJKADAAQAAAABAAAAJAAAAAAqDuP8AAAFHUlEQVRYCcWX708cRRjHZ2aXw6JWIy+aUA4TJbzBqqe20GgJNJVQDdBEQ9Ma+6KxMbZpje/QP6DwzpA08YWlNRVNPBrKQWiwNfzKUSU2Kb6ojUlrGtP6DpoihVo41u8zszs7c72jx1Hwjt2d2X2e5/uZ55mZWzhb5afkTH+Zm1q6wAVnDuf1fx5o/Gs1IflqnEtPJsqFw0Y455txMDDd5nyp9saHzdfzjSvydSw93bsFMMkABjz48M2MuckXuga25Bs3L6DSk+e2Cc6HALOJMkMwOONKDb5JcDFU8d3gtnygVlyysm8SbzKPnYf4xgwwEsq/P8OFeOePvfXjKwFbUYaeP9W3EzAXc4AhsI0ctpXxH3euCVC0M9HkcW8QQhv8DJhlMjOj2qqEGzzmDFbGh5pyhcopQ9FT5/Zxwc4CpGAFMAFkAfm+fHZkXy5QjwSKnk4c5Fx05QmjoZhgXa/0jB58FNSyQNHO3iOY9Z2AwaJ6aDUFYrjS4pLrzLinVp3yk20sPtb5Wu/okeWgsgKVdfa2AuNEGNBa2oZwTjAamglx4vX+ZGs2qIxAmDPHse22PW6YMB5v2zpw6XgmKHsf8jyOHfhL5PbT0PnxZCaMZ5W2Y2J31WdInxfAhUDxuFP2T+QrZOZQ6LymMLLsOH0dnbn5SXdLS4qgFBBgorORMwDZv54wWot535fcvXmAoHhlPB6ZmY3QHtOoDWjVqI0NDXO1UNdKuepbNmTv25n3/XihRhBX2WIZ909NP/G+e/depAedd0NDGKwzDGljFI3Fzz3ocQXj1f83jNSnJAhRLZZShRXcc2JsScTwitXv0xql8NOfNeV26sPByTwbcQI7uvoxVUn7heAxbJqxwgduhXvro4ZpTG462Ivfnp+GrhHEgpmH2AUcu3A8aQlbPr6wGsA9bK4/4U497MMfZWNuYbpMj9TFJkmfPvbGaAW2YKhz9PeWXXugY2wLD41WDcbPJnblQxO7q/cg7FE1AHOw8MU3HcGVWP4JqUPLEPEDUzAozZBZAXMvL2EfyyhAIzd9HO+yDO04MxwvUsqH4pt20kKf7AzhttI2HfwAnL9EXpPv1VyH0TVtR8GDw4BBqa5NvF0lX/Ydz6vUNmSr7TSHblhAWkQ7hGKo9f7a4WEX6h4ySWWjOZUZBs+oXGRLPoD7QNvq2Kp8qiqaJ20OoRvSG2JKuPzOHX6MXCeba8bxE7Md63RUCmkR6TPqcrb9l/qt8l16MfX0MYCV23YKhu6lf+w5ZAcOR68zwdpf7Ru7MdlUk7jSuOM3BKuNJZIlEdeppMCuu3h1vP6tvwORHRd/bYZ0e3YY+l/OhrKAsBdkgAgyJZ8VoNfzRl+yff7+QtvVlrrZK80SQEMQTO3w1acWUnOfYwW1AgZLxYohNRDNvwb46moBoe5klgHKAoUR/6KoqPDjqoGff8CEGkGQWxTOc5xSDLg2tTi/F68wxctlRj6Ti9eaxswCEjSHpJEJZcEoWAVdjM5hhDvs+SUVtLTxpSC5waBkdoLSgKicQTB5zQqjBJez1ZkOY6Dl+/n3CD6NyMoQZhi52E6mqH4W2ATXUDTXzJAO/fknnSeLTyWIRNIECGoNYBS8hWCXDD//8yEUgfnHmsHQyL15nR40LDzheWMaYl1giEeMZQV65lmvG0BJDbWmmaFs8OTcv7e7swKN1NUtLhbONWByd6BYUxosyJa8ps0vDR3eR8teGOjLP/JX7SlkpmOh6H4DaZpA/wHO+P9xiOiuVwAAAABJRU5ErkJggg==','data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAkCAYAAADhAJiYAAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAJKADAAQAAAABAAAAJAAAAAAqDuP8AAAEhklEQVRYCcWXy4tTSRSHT12TaKPowoXga9Xq+Fq4aRA3OgyDKD4WoujALIRGVFTcOfMH2L2TBsGFuBlkYFAEaRVR8YXuBBVGuhuVAWlmZmFHjWli0sk9/k4lp6y6JukkbdsFdU/lPL9bVbfuDdEUW4F5ea7Cwx/QsxhPMd3Uwj8wdwNmFDD8Hv2djKGbWtYOo/PM6wHzvwfDWUCNQYeZWt9hWoo6CcQs9MQx3WWiReiU6IsqFbr7X4l7Oslt2g3KMW+imG4AYn4CpAoGZVyFxATStiVp87idGm3N0McJ/hHVbrcAI3DzjaHboxLTRmsZKFfmnRzRTRTqQk8uEzGUtZnxbV1k6OYbxLbK1BJQvsz7kfgyaqbbgLFgMSOG6fI/kqOFNikQZuZgbOhihzA6W2kMLr4u8cHJmJoCfazwUczMBcBEHcyMwqiMGLlelpCzSWsIhEfkFCDO1gVBwgZ7xhbHMimEk97+OjsywacaMdUFylf4NAL6vjmMgjL1DRVtja+4gnOImU0+pjOIOzFtMDK76DJjaANr0nTSGCMq2xwQYGYB5hwsvd8DxtbABUt/fng2Hd5rTEWILFAN5g/YD3xXGABIPbQ/RzL0q0AZwGTGcU5gI+6YCRipWdvwg3MytAd7hq8BZvsMw1SfRqbrBo/3W8AsrAsEpfe4ukdYfJs+2nDw87kcjfTIJ8cIzqmxCO+nlXFEGyA3QDHoEmHgEkmA178lDGoM4k1g65cztDK1wJgsakknfFxlbeH6MAUE38Kd/ATz3ABQYaFM6Mdxk3c4pp+hdy/lxI1mezLmmdSXFhyMNhkuiQBbBL7HlqXMbjyXwbHgfBFn4+Eo0uqZetelbcwxtTl/8RNlogVAshRBAJw1UZkoJ7GmTE9U53yhUJ1I1eMF+ERiUDjn660vLlaKg9cCIHVISgFF9DqJWzqbXuHnkBa1m9GaqwU8/dBq+EoMTry1Ti++SKA1RO+3AEgM6qjSbWBDB+4xp+SYRxJZNvwDCv1dUaaCiahXfCUGbr9ovmSMDyPjAMglrIE5GPnN1L28TMclqBvfybBthP8DLeRiY3qAT9eN2Dv2W3pBkY7Dp9v64aL+vpSc2lI6EOk7BTBfbP0vy/x6RcpcXZUxz6HePDzOizlTXZJ0iV78MNf8K7mkPS3yLoD227y4+Pl1XPX8cg2ARC2O9WBqM5DGel0ZKXI/zoy+tcbkawAOQnK8YJ73qUS/IUa+qaLkMimMSonRFgBJ0SYwuhnly+/3aIIO/V3iv/DhcL8S0ahNGNNSFN9cLNE+/K6e/qiqhetJ/L8LWggEI4oFCcTfJkokhn4hTEcgj8hzrsVw6rrxZDMj9mQLNrUmVdkEphFkWzBax4cKgMSgTjMBI/UDIIVQmZzySfVyQ7gjvam60rMLgOT0WwgUkbxAmy+Hl1AKOn+JS9jEHnTPDpO1QRRkrC0AgvKhTeAFym9XtJEePp3A2NxMDxVGZAD0ZhZdQuJH4qh9OmFQ41HURZcaAm0xplxI01Y4DqCPTSPMGM67gYk5tFVq+kCfAZlVqgGHk0maAAAAAElFTkSuQmCC')+topModule('list','中央元数据库','data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjE4IiBoZWlnaHQ9IjE4IiB2aWV3Qm94PSIwIDAgMTggMTgiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJpY29uLyYjMjI4OyYjMTg0OyYjMTczOyYjMjI5OyYjMTY0OyYjMTc0OyYjMjMwOyYjMTg2OyYjMTQ0OyYjMjMwOyYjMTQ5OyYjMTc2OyYjMjMwOyYjMTQxOyYjMTc0OyYjMjI5OyYjMTg2OyYjMTQ3Oy0mIzIzMzsmIzEyODsmIzEzNzsmIzIyODsmIzE4NDsmIzE3MzsiIGNsaXAtcGF0aD0idXJsKCNjbGlwMF8wXzM1NjIpIj4KPHBhdGggaWQ9IlZlY3RvciIgZD0iTTE3LjUgNi4xNjY2N1Y5QzE3LjUgMTEuMzQ2OSAxMy42OTM5IDEzLjI1IDkgMTMuMjVDNC4zMDYxMSAxMy4yNSAwLjUgMTEuMzQ2OSAwLjUgOVY2LjE2NjY3QzAuNSA4LjUxMzYxIDQuMzA2MTEgMTAuNDE2NyA5IDEwLjQxNjdDMTMuNjkzOSAxMC40MTY3IDE3LjUgOC41MTM2MSAxNy41IDYuMTY2NjdaTTAuNSAxMC44ODg5QzAuNSAxMy4yMzU4IDQuMzA2MTEgMTUuMTM4OSA5IDE1LjEzODlDMTMuNjkzOSAxNS4xMzg5IDE3LjUgMTMuMjM1OCAxNy41IDEwLjg4ODlWMTMuNzIyMkMxNy41IDE2LjA2OTIgMTMuNjkzOSAxNy45NzIyIDkgMTcuOTcyMkM0LjMwNjExIDE3Ljk3MjIgMC41IDE2LjA2OTIgMC41IDEzLjcyMjJWMTAuODg4OVpNOSA4LjUyNzc4QzQuMzA2MTEgOC41Mjc3OCAwLjUgNi42MjQ3MiAwLjUgNC4yNzc3OEMwLjUgMS45MzA4MyA0LjMwNjExIDAuMDI3Nzc3NSA5IDAuMDI3Nzc3NUMxMy42OTM5IDAuMDI3Nzc3NSAxNy41IDEuOTMwODMgMTcuNSA0LjI3Nzc4QzE3LjUgNi42MjQ3MiAxMy42OTM5IDguNTI3NzggOSA4LjUyNzc4WiIgZmlsbD0idXJsKCNwYWludDBfbGluZWFyXzBfMzU2MikiLz4KPC9nPgo8ZGVmcz4KPGxpbmVhckdyYWRpZW50IGlkPSJwYWludDBfbGluZWFyXzBfMzU2MiIgeDE9IjEuNzUiIHkxPSIwLjc3NTQ2MyIgeDI9IjE1LjcwMDMiIHkyPSIxNy4wMTgiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agc3RvcC1jb2xvcj0iIzE1OTdBOSIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0OUM3RDgiLz4KPC9saW5lYXJHcmFkaWVudD4KPGNsaXBQYXRoIGlkPSJjbGlwMF8wXzM1NjIiPgo8cmVjdCB3aWR0aD0iMTgiIGhlaWdodD0iMTgiIGZpbGw9IndoaXRlIi8+CjwvY2xpcFBhdGg+CjwvZGVmcz4KPC9zdmc+Cg==','data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2IiB2aWV3Qm94PSIwIDAgMzYgMzYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJpY29uLyYjMjI4OyYjMTg0OyYjMTczOyYjMjI5OyYjMTY0OyYjMTc0OyYjMjMwOyYjMTg2OyYjMTQ0OyYjMjMwOyYjMTQ5OyYjMTc2OyYjMjMwOyYjMTQxOyYjMTc0OyYjMjI5OyYjMTg2OyYjMTQ3Oy0mIzIzMzsmIzE4NzsmIzE1MjsmIzIzMjsmIzE3NDsmIzE2NDsiPgo8cGF0aCBpZD0iVmVjdG9yIiBkPSJNMzUgMTIuMzE1OFYxOEMzNSAyMi43MDg0IDI3LjM4NzggMjYuNTI2MyAxOCAyNi41MjYzQzguNjEyMjIgMjYuNTI2MyAxIDIyLjcwODQgMSAxOFYxMi4zMTU4QzEgMTcuMDI0MiA4LjYxMjIyIDIwLjg0MjEgMTggMjAuODQyMUMyNy4zODc4IDIwLjg0MjEgMzUgMTcuMDI0MiAzNSAxMi4zMTU4Wk0xIDIxLjc4OTVDMSAyNi40OTc5IDguNjEyMjIgMzAuMzE1OCAxOCAzMC4zMTU4QzI3LjM4NzggMzAuMzE1OCAzNSAyNi40OTc5IDM1IDIxLjc4OTVWMjcuNDczN0MzNSAzMi4xODIxIDI3LjM4NzggMzYgMTggMzZDOC42MTIyMiAzNiAxIDMyLjE4MjEgMSAyNy40NzM3VjIxLjc4OTVaTTE4IDE3LjA1MjZDOC42MTIyMiAxNy4wNTI2IDEgMTMuMjM0NyAxIDguNTI2MzJDMSAzLjgxNzg5IDguNjEyMjIgMCAxOCAwQzI3LjM4NzggMCAzNSAzLjgxNzg5IDM1IDguNTI2MzJDMzUgMTMuMjM0NyAyNy4zODc4IDE3LjA1MjYgMTggMTcuMDUyNloiIGZpbGw9InVybCgjcGFpbnQwX2xpbmVhcl8wXzYpIi8+CjwvZz4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQwX2xpbmVhcl8wXzYiIHgxPSIzLjUiIHkxPSIxLjUiIHgyPSIzMS41IiB5Mj0iMzQiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agc3RvcC1jb2xvcj0id2hpdGUiLz4KPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjQzBGN0ZGIi8+CjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPC9zdmc+Cg==')
  const group=(key,t,body)=>`<button class="${active===key?'on':''}" data-a="collapse" data-k="${key}" aria-expanded="${!collapsed[key]}">${t}</button>${collapsed[key]?'':body}`
  const menu=(p,t)=>btn(p==='edit'?'new':'go',t,p,'submenu '+((page===p&&(page!=='edit'||!draft?.base))||p==='fieldAdmin'&&page==='config'||p==='queue'&&page==='audit'||p==='work'&&page==='edit'&&draft?.base?'on':''))
- $('side').innerHTML=group('work','资源组织模块',menu('bib','书目编目')+menu('work','规范编目')+menu('edit','新建规范')+menu('sync','外购同步'))+group('list','中央元数据库',menu('list','规范数据变更记录')+menu('queue','人工审核')+menu('manage',names.manage)+menu('fieldAdmin','字段管理'))+`<div class="push"></div><small>本地演示　${people[me]}</small>${btn('help','演示说明','','submenu')}${btn('reset','重置演示数据','','submenu')}`
+ $('side').innerHTML=group('work','资源组织模块',menu('bib','书目编目')+menu('work',names.work)+menu('edit','新建规范')+menu('sync','外购同步'))+group('list','中央元数据库',menu('list','规范数据变更记录')+menu('queue','人工审核')+menu('manage',names.manage)+menu('fieldAdmin',names.fieldAdmin))+`<div class="push"></div><small>本地演示　${people[me]}</small>${btn('help','演示说明','','submenu')}${btn('reset','重置演示数据','','submenu')}`
  const tabPage=page==='config'?'fieldAdmin':page
  if(['bib','work','sync','list','manage','queue','fieldAdmin'].includes(tabPage)&&!openTabs.includes(tabPage))openTabs.push(tabPage)
  const tabs=[...openTabs.map(t=>t==='fieldAdmin'&&page==='config'?'config':t),...(page==='audit'?[page]:[])]
@@ -864,7 +864,7 @@ let fieldDraft=null,ruleBase='',ruleProblem=''
 function fieldIndex(){
  const p=paged('types',fieldTypes)
  return `<section class="fieldAdmin" data-node-id="9473:335327">
- <div class="fieldTop"><h2 class="mark">字段管理</h2></div>
+ <div class="fieldTop"><h2 class="mark">${names.fieldAdmin}</h2></div>
  <div class="fieldBody">${table(['名称规范类型','操作'],p.rows.map(t=>tr([t,btn('personRules','查看映射','','mapAction',t!==fieldTypes[0])])).join(''),'typeTable')}${p.bar}</div></section>`
 }
 function resetFieldDraft(){
@@ -1184,12 +1184,12 @@ function currentMatches(r){
 }
 function log(r,type,user,opts={}){
  const no=++state.seq
- const e={no,uid:r.uid,round:r.round||no,d:clone(r.d),type,user,time:stamp(),source:'规范编目',method:'普通上传',status:wait,...opts}
+ const e={no,uid:r.uid,round:r.round||no,d:clone(r.d),type,user,time:stamp(),source:names.work,method:'普通上传',status:wait,...opts}
  state.events.unshift(e)
  r.last=no;r.user=user;r.method=e.method;r.time=e.time
  return e
 }
-function submitData(d,{existing='',user=me,source='规范编目',force=false,hits=null,time=stamp(),vendor='',retry=false,refOnly=''}={}){
+function submitData(d,{existing='',user=me,source=names.work,force=false,hits=null,time=stamp(),vendor='',retry=false,refOnly=''}={}){
  const base=row(existing)
  const edit=base&&formal(base)
  const ref=edit?base.uid:base?.ref||''
@@ -1211,7 +1211,7 @@ function submitData(d,{existing='',user=me,source='规范编目',force=false,hit
 }
 function shelfLog(d,online,time,user=me){
  const r=row(d.id)
- const e={no:++state.seq,uid:r.uid,type:online?'已上架':'已下架',user,time,done:time,source:'规范控制数据管理',d:clone(d),status:''}
+ const e={no:++state.seq,uid:r.uid,type:online?'已上架':'已下架',user,time,done:time,source:names.manage,d:clone(d),status:''}
  state.events.unshift(e);state.epoch++
 }
 function requestRemoval(id,reason,user=me,time=stamp(),retryNo=0){
@@ -1308,7 +1308,7 @@ function management(){
   return tr([`<input type="checkbox" data-pick="${d.id}" aria-label="选择 ${esc(label(d))}">`,d.id,`<span class="regname" title="${esc(label(d))}">${esc(label(d))}</span>`,'MADS 2.1',esc(m.control),m.updated,shelfDot(d),btn('reg-detail','查看详情',d.id)+btn('reg-xml','查看格式',d.id)])
  }).join('')
  const batch=(a,t,path)=>btn(a,`<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${path}"/></svg>${t}`,'',a==='reg-delete'?'warn':'pri')
- return `<section class="registry" aria-label="规范控制数据管理">
+ return `<section class="registry" aria-label="${names.manage}">
  <div class="regtools row">
  <div class="regquery"><select id="regField" aria-label="检索字段">${opts(['全部','CMBID','控制号','规范标目','参照词','URI'],filter.by)}</select><input id="regQuery" aria-label="检索内容" placeholder="请输入检索内容" value="${esc(filter.q)}">${btn('reg-find',ico('search'),'','reglens')}</div>
  <select aria-label="上下架状态" id="regShelf">${opts(['全部','已上架','已下架'],filter.shelf)}</select>
@@ -1504,7 +1504,7 @@ function detail(no){
  const related=state.events.filter(x=>x.uid===e.uid&&x.no!==e.no&&x.status)
  modal('变更详情 #'+no,`<div class="row"><h2>${esc(label(e.d))}</h2>${dot(e.status)}</div>
  <p>${e.type}　${people[e.user]}　${e.user}　${tableTime(e.time)}</p>
- <p>数据来源　${esc(e.source)}　${esc(e.vendor)}　${e.unique?'提交方式　'+e.method:''}${e.retry?'　修改重提':''}${e.forcedOrigin&&e.method!=='强制上传'?'　原稿为强制上传':''}</p>
+ <p>数据来源　${esc(e.source==='规范编目'?names.work:e.source==='规范控制数据管理'?names.manage:e.source)}　${esc(e.vendor)}　${e.unique?'提交方式　'+e.method:''}${e.retry?'　修改重提':''}${e.forcedOrigin&&e.method!=='强制上传'?'　原稿为强制上传':''}</p>
  ${e.why?'<p class="note">删除原因　'+esc(e.why)+'</p>':''}
  ${e.reason?'<p class="note orange">驳回原因　'+esc(e.reason)+'</p>':''}
  ${e.done?'<p>'+esc(e.reviewer||e.user)+'　'+esc(e.action||e.type)+'　'+tableTime(e.done)+'</p>':''}
@@ -1670,7 +1670,7 @@ function sendProposal(force){
  const p=proposal
  if(!p.base&&p.hits.length&&(!force||!special()||hasRejection()))return duplicateDialog()
  if(p.vendor&&!p.key&&Object.values(state.locks).some(l=>l.vendor===p.vendor))return toast('该外购记录正在编辑')
- const r=submitData(p.d,{existing:p.base,hits:p.hits,force,source:p.vendor?'外购同步':'规范编目',vendor:p.vendor,refOnly:p.refOnly})
+ const r=submitData(p.d,{existing:p.base,hits:p.hits,force,source:p.vendor?'外购同步':names.work,vendor:p.vendor,refOnly:p.refOnly})
  if(p.key){delete state.locks[p.key];draft=null}
  proposal=null;save();go(p.vendor?'sync':'list');toast('已提交 #'+r.last+'，待人工审核')
 }
@@ -1862,11 +1862,11 @@ function releaseDraft(l){
 }
 function help(){
  modal('人物名称规范汇聚 · V3 演示说明',`<p>页面使用浏览器本地样例。陈静为特殊用户，李文、王宁为普通用户。可在右上角切换人员。</p>
- <h3>书目编目</h3><p>《呐喊》的 701 字段只在 $3 著录鲁迅的 URI。点击「查选规范」可改引其他记录。申请删除后，待人工审核通过再点击原 URI，即可看到引用失效。书目内容保存在本地。</p><h3>字段管理</h3><p>在中央元数据库打开人物名称规范的映射。保存配置后，新提交和外购同步使用新规则，原审核记录保留提交时的判定。</p><h3>新建与查重</h3><p>新建规范载入周树人，可同时查看正式记录和待审记录。普通用户可编辑已有记录，陈静还可强制上传。载入萧红可修改被驳回的稿件，载入周樟寿可在审核时用参照词检索鲁迅，载入汪曾祺可演示正常新增。</p>
- <h3>接续与重提</h3><p>在规范编目中接续待审稿或修改驳回稿。每次提交记录一条变更，同一轮次共用一个审核任务。使用李文可继续或放弃老舍的在编稿。</p>
+ <h3>书目编目</h3><p>《呐喊》的 701 字段只在 $3 著录鲁迅的 URI。点击「查选规范」可改引其他记录。申请删除后，待人工审核通过再点击原 URI，即可看到引用失效。书目内容保存在本地。</p><h3>${names.fieldAdmin}</h3><p>在中央元数据库打开人物名称规范的映射。保存配置后，新提交和外购同步使用新规则，原审核记录保留提交时的判定。</p><h3>新建与查重</h3><p>新建规范载入周树人，可同时查看正式记录和待审记录。普通用户可编辑已有记录，陈静还可强制上传。载入萧红可修改被驳回的稿件，载入周樟寿可在审核时用参照词检索鲁迅，载入汪曾祺可演示正常新增。</p>
+ <h3>接续与重提</h3><p>在「${names.work}」中接续待审稿或修改驳回稿。每次提交记录一条变更，同一轮次共用一个审核任务。使用李文可继续或放弃老舍的在编稿。</p>
  <h3>外购同步</h3><p>同步六条样例，合格且无重复的记录自动上载。重复记录可选已有记录进行编辑。未上载的记录不产生变更历史。</p>
  <h3>人工审核</h3><p>逐条审核新建、编辑和删除申请。新建稿先在正式记录所在行点击「编辑」，补充关联 URI 和字段并保存。保存只更新预览，仍须单独选择覆盖对象。编辑稿只能覆盖原记录。系统不校验关联 URI 的内容。</p>
- <h3>删除与上下架</h3><p>在规范编目勾选正式记录，填写删除原因。审核通过前仍保持原状态。删除驳回后，只有原申请人可以重提该申请。规范控制数据管理提供上架与下架。</p>`,'','draw')
+ <h3>删除与上下架</h3><p>在「${names.work}」中勾选正式记录，填写删除原因。审核通过前仍保持原状态。删除驳回后，只有原申请人可以重提该申请。在「${names.manage}」中可上架或下架。</p>`,'','draw')
 }
 function changePage(which,n){
  if(!Number.isInteger(n)||n<1||n>Number($(which+'Jump').dataset.max))return toast('请输入有效页码')
@@ -1898,7 +1898,7 @@ function act(a,k,b){
  shut.add(k)
  if(activeModule()===k)return go(k==='work'?'list':'work')
  navigation();return}
- case 'apps':return modal('切换业务环境',`<div class="row">${btn('go','资源组织模块 · 书目编目','bib')}${btn('go','资源组织模块 · 规范编目','work')}${btn('go','资源组织模块 · 外购同步','sync')}${btn('go','中央元数据库 · 规范数据变更记录','list')}${btn('go','中央元数据库 · 人工审核','queue')}${btn('go','中央元数据库 · 规范控制数据管理','manage')}${btn('go','中央元数据库 · 字段管理','fieldAdmin')}</div>`)
+ case 'apps':return modal('切换业务环境',`<div class="row">${btn('go','资源组织模块 · 书目编目','bib')}${btn('go','资源组织模块 · '+names.work,'work')}${btn('go','资源组织模块 · 外购同步','sync')}${btn('go','中央元数据库 · 规范数据变更记录','list')}${btn('go','中央元数据库 · 人工审核','queue')}${btn('go','中央元数据库 · '+names.manage,'manage')}${btn('go','中央元数据库 · '+names.fieldAdmin,'fieldAdmin')}</div>`)
  case 'help':return help()
  case 'reset':return modal('重置演示数据？','本地书目、字段配置、变更记录、草稿和审核结果将恢复到初始状态。',btn('close','取消')+btn('resetYes','确认重置','','warn'))
 
